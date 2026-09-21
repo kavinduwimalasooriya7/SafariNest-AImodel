@@ -2,7 +2,8 @@ import pandas  as pd
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score 
+from sklearn.metrics import accuracy_score, confusion_matrix, ConfusionMatrixDisplay, classification_report
+import matplotlib.pyplot as plt 
 import joblib
 
 #Load the dataset
@@ -64,6 +65,23 @@ accuracy = accuracy_score(
     predictions
 )
 print("Model accuracy:",f"{accuracy:.2%}" )
+
+# Create confusion matrix
+cm = confusion_matrix(y_test, predictions)
+
+# Display confusion matrix
+disp = ConfusionMatrixDisplay(
+    confusion_matrix=cm,
+    display_labels=model.classes_
+)
+
+disp.plot()
+plt.title("Wildlife Zone Prediction - Confusion Matrix")
+plt.show()
+
+print("\nClassification Report:")
+print(classification_report(y_test, predictions))
+
 
 #compare actual vs predicted values
 results =pd.DataFrame(
